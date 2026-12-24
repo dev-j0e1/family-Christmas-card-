@@ -103,7 +103,7 @@ window.addEventListener("load", (e)=>{
         } else if (user === "mum") {
             message = `Mum you are genuinely a ray of sunshine! I love and appreciate you more than can be put into words. 
             I want to wish you a merry Christmas. I hope you are happy with your gifts and with the awesome company that we all are haha.
-            You're awesome mum! I will take you to spotlight and go fabric shopping next time you're free 🙂.
+            As your gift, I will take you to spotlight and go fabric shopping next time you're free 🙂.
             I promise I'll be on my best behaviour on the road just for you.
             I am also genuinely very proud of you for how you handled things with the language wire. You stuck to your guns and
             you knew what you were worth.
