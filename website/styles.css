@@ -11,6 +11,37 @@ body {
     background-position: 0 0, 0 0;
 }
 
+@keyframes smoothReveal {
+    from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes christmasGlow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 8px 2px rgba(255, 224, 97, 0.95),
+            0 0 20px 5px rgba(255, 48, 71, 0.55),
+            0 0 28px 7px rgba(45, 255, 145, 0.28);
+    }
+
+    50% {
+        box-shadow:
+            0 0 14px 4px rgba(255, 239, 143, 1),
+            0 0 30px 9px rgba(255, 48, 71, 0.78),
+            0 0 38px 11px rgba(45, 255, 145, 0.45);
+    }
+}
+
 main {
     flex: 1;
     display: grid;
@@ -29,6 +60,7 @@ main {
     border-radius: 1.25rem;
     background: linear-gradient(145deg, #fffdf7, #ffffff 60%, #f8f6ed);
     box-shadow: 0 20px 50px rgba(24, 59, 43, 0.14), 0 3px 10px rgba(24, 59, 43, 0.07);
+    animation: smoothReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 #mainContainer::before {
@@ -47,6 +79,11 @@ main {
     letter-spacing: -0.02em;
     line-height: 1.2;
     text-align: center;
+    animation: smoothReveal 800ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+#chrissy-heading {
+    animation: smoothReveal 800ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
 }
 
 .title::before,
@@ -66,7 +103,7 @@ main {
 }
 
 .message {
-    max-width: 30rem;
+    max-width: 36rem;
     margin: 1rem auto 0;
     color: #536b5f;
     font-size: 1.05rem;
@@ -79,9 +116,79 @@ main {
     width: min(100%, 20rem);
     aspect-ratio: 1;
     margin: 0 auto;
-    border: 4px solid #fff;
+    opacity: 0;
+    border: 4px solid transparent;
     border-radius: 1rem;
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        conic-gradient(from var(--photo-border-angle, 0deg), #ffe66d, #ff384f 24%, #2dff91 50%, #fff8df 72%, #ff384f 88%, #ffe66d) border-box;
+    filter: blur(12px);
     object-fit: cover;
     object-position: center;
     box-shadow: 0 8px 22px rgba(24, 59, 43, 0.18);
+    transform: translateY(14px);
+}
+
+.fam-member.is-visible {
+    animation:
+        smoothReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) 540ms both,
+        christmasGlow 3.2s ease-in-out 1.44s infinite alternate;
+}
+
+.tribute {
+    transition: all 2s ease;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 34rem;
+    margin: 1.75rem auto 0;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid rgba(255, 230, 109, 0.42);
+    border-radius: 1rem;
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(108, 222, 154, 0.3), transparent 58%),
+        linear-gradient(135deg, #237a50 0%, #17613e 48%, #10452f 100%);
+    color: #fffaf0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-line;
+    box-shadow: 0 10px 26px rgba(7, 42, 27, 0.28);
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(14px);
+}
+
+.tribute.is-visible {
+    animation: smoothReveal 800ms cubic-bezier(0.16, 1, 0.3, 1) 720ms both;
+}
+
+.tribute.is-typing::after {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 3px;
+    background: currentColor;
+    content: "";
+    vertical-align: text-bottom;
+    animation: typingCursor 1s steps(2, start) infinite;
+}
+
+@keyframes typingCursor {
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mainContainer,
+    .title,
+    #chrissy-heading,
+    .fam-member,
+    .tribute {
+        animation: none;
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
 }
