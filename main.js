@@ -97,13 +97,18 @@ window.addEventListener("load", (e)=>{
             I hope you have a great Christmas and that we can all have a great time together.
             It has been said and I will say it again. You are the best dad anyone could ask for becuase you always spring to help when ever one of us are in need and you always have some lame dad joke for every situation to make us laugh.
             Keep being you dad because we wouldn't have it any other way.
-            I can't wait for our gym session! 💪
+            I have nothing but high hopes and support for your Youtube career. It will be really cool seeing the Spencer Bevis Reality channel come to life and flourish.
+            Also I can't wait for our gym session! 💪
             Love From Joel.❤️`
         } else if (user === "mum") {
             message = `Mum you are genuinely a ray of sunshine! I love and appreciate you more than can be put into words. 
             I want to wish you a merry Christmas. I hope you are happy with your gifts and with the awesome company that we all are haha.
             You're awesome mum! I will take you to spotlight and go fabric shopping next time you're free 🙂.
-             I promise I'll be on my best behaviour on the road just for you.
+            I promise I'll be on my best behaviour on the road just for you.
+            I am also genuinely very proud of you for how you handled things with the language wire. You stuck to your guns and
+            you knew what you were worth.
+            There's a reason why they tolerate paying you more than the other translators and that's because you are amazing at what you do.
+            Keep it up mum you are awesome!
             Love from Joel. ❤️`
         } else if (user === "luke") {
             message = `Luke I want to wish you a merry Christmas! I know I give you a hard time sometimes but I love and care about you very much.
